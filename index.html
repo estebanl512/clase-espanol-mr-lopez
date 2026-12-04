@@ -63,7 +63,7 @@ a{color:var(--azul)}
 
 <style>
 .view{display:none;min-height:60vh}
-body[data-view="home"] #v-home,body[data-view="uno"] #v-uno,body[data-view="dos"] #v-dos,body[data-view="guia"] #v-guia{display:block}
+body[data-view="home"] #v-home,body[data-view="uno"] #v-uno,body[data-view="dos"] #v-dos,body[data-view="guia"] #v-guia,body[data-view="act1"] #v-act1,body[data-view="act2"] #v-act2{display:block}
 .title{--o:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink);color:var(--celeste);font-size:clamp(2.5rem,9.5vw,4.8rem);line-height:1.04;text-shadow:var(--o),5px 6px 0 var(--sol);margin:6px 0 14px;padding:0 6px}
 .eyebrow{margin:0;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.9rem}
 .fil{display:block;width:min(320px,72%);height:auto;margin:0 auto 6px}
@@ -125,7 +125,7 @@ body[data-view="home"] #v-home,body[data-view="uno"] #v-uno,body[data-view="dos"
     <div class="tiles">
       <article class="tile"><h3>Guías de estudio</h3><span class="k">Study guides</span><p>Organized unit by unit, so you know exactly what to review before each exam.</p></article>
       <article class="tile"><h3>Estructuras y vocabulario</h3><span class="k">Target structures</span><p>The key sentences, verbs and words from every unit, all in one place.</p></article>
-      <article class="tile"><h3>Modo práctica</h3><span class="k">Test yourself</span><p>Hide the English and quiz yourself. Tap a blurred answer to reveal it.</p></article>
+      <article class="tile"><h3>Modo práctica</h3><span class="k">Test yourself</span><p>Hide the English and quiz yourself, or play the review activities in Español Uno.</p></article>
       <article class="tile"><h3>Siempre algo nuevo</h3><span class="k">Always updating</span><p>Materials are posted throughout the year. Look at Novedades to see what just arrived.</p></article>
     </div>
   </section>
@@ -133,6 +133,7 @@ body[data-view="home"] #v-home,body[data-view="uno"] #v-uno,body[data-view="dos"
     <h2 id="h-news" class="h2">Novedades</h2>
     <p class="lead">Lo último que se agregó · What was added most recently.</p>
     <ul class="feed">
+      <li><time datetime="2026-12-04">4 dic 2026</time><div><strong>Español Uno:</strong> two review activities were added, Completa el párrafo and Juego de memoria. <a href="#actividad-1" data-go="act1">Actividad 1</a> · <a href="#actividad-2" data-go="act2">Actividad 2</a></div></li>
       <li><time datetime="2026-12-03">3 dic 2026</time><div><strong>Español Uno:</strong> Midterm Exam 2026 - Guía de Estudio (Study Guide) is up, with the target structures for Units 1, 2, 2.5, 3 and 4. <a href="#guia-de-estudio" data-go="guia">Abrir la guía</a></div></li>
       <li><time>Próximamente</time><div><strong>Español Dos:</strong> materials are on the way.</div></li>
     </ul>
@@ -172,6 +173,16 @@ a.resource:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--sol)}
     <a class="resource" href="#guia-de-estudio" data-go="guia">
       <span class="sun" data-sun="72" aria-hidden="true"></span>
       <span><span class="tag">Examen · Exam</span><strong>Midterm Exam 2026 - Guía de Estudio (Study Guide)</strong><span class="desc">Target structures for Units 1, 2, 2.5, 3 and 4.</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="resource" href="#actividad-1" data-go="act1">
+      <span class="sun" data-sun="72" aria-hidden="true"></span>
+      <span><span class="tag">Midterm Review · Actividad 1</span><strong>Completa el párrafo (Complete the Paragraph)</strong><span class="desc">Drag the words into the blanks. A short paragraph with 10 blanks for each unit.</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="resource" href="#actividad-2" data-go="act2">
+      <span class="sun" data-sun="72" aria-hidden="true"></span>
+      <span><span class="tag">Midterm Review · Actividad 2</span><strong>Juego de memoria (Memory Match)</strong><span class="desc">Match each Spanish word or phrase with its English meaning.</span></span>
       <span class="go" aria-hidden="true">→</span>
     </a>
     <div class="resource soon">
@@ -279,6 +290,103 @@ a.resource:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--sol)}
       <label class="practice-t" for="practice"><input type="checkbox" id="practice"><span><b>Modo práctica</b><small>Hide the English. Tap a blurred answer to reveal it.</small></span></label>
     </div>
     <div id="panel" role="tabpanel" aria-live="polite"></div>
+    <p class="back"><a href="#actividad-1" data-go="act1">Practice: Completa el párrafo</a> · <a href="#actividad-2" data-go="act2">Practice: Juego de memoria</a></p>
+    <p class="back"><a href="#espanol-uno" data-go="uno">← Volver a Español Uno</a></p>
+  </section>
+</main>
+
+<style>
+.act{padding:30px 20px 60px}
+.how{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:16px 22px 14px;box-shadow:5px 5px 0 var(--celeste);margin:0 0 24px}
+.how h2{font-size:1.45rem;color:var(--azul);margin:0 0 8px}
+.how ol{margin:0;padding-left:1.3em}
+.how li{margin:5px 0;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.tab[aria-pressed="true"]{background:var(--sol);box-shadow:3px 3px 0 var(--ink)}
+.paper{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:22px 24px;box-shadow:5px 5px 0 var(--celeste);margin:0 0 22px}
+.paper h3{font-size:1.2rem;color:var(--azul);margin:0 0 10px}
+.result{display:none;background:var(--celeste-pale);border:2.5px dashed var(--ink);border-radius:10px;padding:14px 18px;margin:0 0 20px}
+.result.on{display:block}
+.result .score{font-family:var(--display);font-size:2.1rem;line-height:1.1;color:var(--azul)}
+.result .meta{margin:4px 0 8px;font-weight:700}
+.result p{margin:0 0 8px}
+.name-in{font:inherit;border:2px solid var(--ink);border-radius:8px;padding:6px 10px;min-height:44px;width:min(100%,280px);background:#fff;color:var(--ink)}
+.tips summary,.hint summary{cursor:pointer;font-weight:800;color:var(--azul)}
+.tips ul{margin:8px 0 0;padding-left:1.3em}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;min-height:54px;padding:10px 12px;border:2px dashed var(--line);border-radius:10px}
+.tok{font:800 1.1rem var(--body);color:var(--ink);background:var(--sol);border:2.5px solid var(--ink);border-radius:10px;padding:6px 14px;min-height:44px;cursor:grab;box-shadow:3px 3px 0 var(--ink)}
+.tok.sel{outline:4px solid var(--azul);outline-offset:2px;transform:translate(-1px,-1px)}
+.bank .done{margin:0;align-self:center;font-weight:700}
+.cloze{font-size:1.3rem;line-height:2.6;max-width:70ch;margin:0 0 6px}
+.blank{display:inline-block;min-width:7em;min-height:2em;vertical-align:middle;margin:0 .15em;padding:0 .7em;border:2px dashed var(--ink);border-radius:8px;background:var(--celeste-pale);font:800 1.05rem var(--body);color:var(--azul);text-align:center;cursor:pointer}
+.blank.over{background:#FFF3C4;border-style:solid}
+.blank.filled{border-style:solid;background:#fff;color:var(--ink)}
+.blank.ok{border-color:#1E7A3C;background:#E6F5EA;color:#14522A}
+.blank.no{border-color:#B3261E;background:#FCE8E6;color:#7A1710}
+.blank.ok::after{content:" ✓"}
+.blank.no::after{content:" ✗"}
+.blank .fix{font-weight:800;color:#14522A}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 0}
+.hint{margin:16px 0 0}
+.hint p{margin:8px 0 0;max-width:70ch;padding:10px 14px;background:var(--celeste-pale);border-left:6px solid var(--sol);border-radius:4px 10px 10px 4px}
+.status{margin:0 0 14px;font-weight:700}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:12px;margin:0 0 18px}
+.mc{position:relative;min-height:96px;padding:20px 8px 8px;border:2.5px solid var(--ink);border-radius:12px;background:var(--celeste);color:var(--ink);font:800 1.02rem/1.2 var(--body);cursor:pointer;display:grid;place-items:center;text-align:center;overflow-wrap:anywhere}
+.mc .q{font-family:var(--display);font-size:2.1rem;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.mc.up,.mc.hit{background:#fff}
+.mc.hit{background:#E6F5EA;border-color:#1E7A3C}
+.mc-es.up,.mc-es.hit{border-top:9px solid var(--sol)}
+.mc-en.up,.mc-en.hit{border-top:9px solid var(--celeste)}
+.mc .lang{position:absolute;top:2px;left:9px;font-size:.7rem;letter-spacing:.14em;color:var(--azul)}
+.pairlist{margin:6px 0 10px;padding-left:1.3em;columns:2 260px;column-gap:30px}
+.pairlist li{margin:2px 0;break-inside:avoid}
+</style>
+<main id="v-act1" class="view">
+  <section class="banner">
+    <div class="wrap">
+      <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+      <p class="crumbs"><a href="#inicio" data-go="home">Inicio</a> / <a href="#espanol-uno" data-go="uno">Español Uno</a> / Actividad 1</p>
+      <h1 class="title" tabindex="-1">Completa el párrafo</h1>
+      <p class="sub">Midterm Review · Activity 1 · Complete the Paragraph</p>
+    </div>
+  </section>
+  <section class="act wrap" aria-label="Actividad 1">
+    <div class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Pick a unit, then read the paragraph. It has 10 blanks.</li>
+        <li>Drag each word from the word bank into the correct blank. On a phone or tablet, tap a word first, then tap a blank.</li>
+        <li>Press <b>Check</b> to see your score. Right answers turn green and wrong answers turn red. Tap a filled blank to take its word out.</li>
+        <li>Take a screenshot to save your answers (tips appear after you press Check), then show it to your teacher in class.</li>
+      </ol>
+    </div>
+    <div class="chips" id="cl-chips" role="group" aria-label="Choose a unit"></div>
+    <div class="paper" id="cl-root"></div>
+    <p class="back"><a href="#espanol-uno" data-go="uno">← Volver a Español Uno</a></p>
+  </section>
+</main>
+
+<main id="v-act2" class="view">
+  <section class="banner">
+    <div class="wrap">
+      <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+      <p class="crumbs"><a href="#inicio" data-go="home">Inicio</a> / <a href="#espanol-uno" data-go="uno">Español Uno</a> / Actividad 2</p>
+      <h1 class="title" tabindex="-1">Juego de memoria</h1>
+      <p class="sub">Midterm Review · Activity 2 · Memory Match</p>
+    </div>
+  </section>
+  <section class="act wrap" aria-label="Actividad 2">
+    <div class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Pick a unit, or choose “Todo el midterm” to mix all of them. Every game has 8 pairs.</li>
+        <li>Tap a card to turn it over, then tap a second card. Match each Spanish word or phrase (ES) with its English meaning (EN).</li>
+        <li>Matched cards stay face up. Try to finish in as few moves as you can.</li>
+        <li>When you finish, take a screenshot to save your pairs (tips appear on the results box), then show it to your teacher in class.</li>
+      </ol>
+    </div>
+    <div class="chips" id="mm-chips" role="group" aria-label="Choose a unit"></div>
+    <div class="paper" id="mm-root"></div>
     <p class="back"><a href="#espanol-uno" data-go="uno">← Volver a Español Uno</a></p>
   </section>
 </main>
@@ -569,14 +677,210 @@ panel.addEventListener('keydown',e=>{
 practice.addEventListener('change',syncPractice);
 renderUnit(0);
 
+/* ---------- Review activities ---------- */
+/* One paragraph per unit (same order as UNITS). Each {word} is a blank, 10 per paragraph. */
+const CLOZE=[
+ {text:'Hola, {me} llamo Ana. Esta es mi amiga Laura. Laura {es} creativa y divertida. A Laura le {gusta} el chocolate y {juega} al fútbol. Laura {tiene} dos hermanos. Los hermanos {son} valientes y {tienen} un perro. Ellos {quieren} jugar con el perro. Laura {dice} que el perro es amigable. Yo {quiero} un perro también.',
+  en:'Hello, my name is Ana. This is my friend Laura. Laura is creative and fun. Laura likes chocolate and plays soccer. Laura has two brothers. The brothers are brave and have a dog. They want to play with the dog. Laura says the dog is friendly. I want a dog too.'},
+ {text:'Carlos está en la tienda de ropa. Él {camina} hacia las zapatillas y las {mira}. «¿Cuánto {cuestan}?», pregunta. «Cuestan cincuenta dólares», responde la chica. Ella {lleva} una camiseta azul. «Me {gustan}, pero {prefiero} las rojas. ¿{Tiene} zapatillas rojas?», dice Carlos. «Sí, están aquí.» Después, Carlos se prueba una chaqueta. «¿Cómo me {queda}?», pregunta. «Te queda bien», dice la chica. Carlos ve una gorra. «¿De qué {color} es? ¿Cuánto {cuesta}?», pregunta.',
+  en:'Carlos is in the clothing store. He walks toward the sneakers and looks at them. “How much do they cost?” he asks. “They cost fifty dollars,” the girl answers. She is wearing a blue t-shirt. “I like them, but I prefer the red ones. Do you have red sneakers?” says Carlos. “Yes, they are here.” Then Carlos tries on a jacket. “How does it fit me?” he asks. “It fits you well,” says the girl. Carlos sees a cap. “What color is it? How much does it cost?” he asks.'},
+ {text:'La cumbia es una música muy {popular} en {Latinoamérica}. Es parte de la {cultura} de muchos países. Hoy {hay} una fiesta de cumbia. Un {caballito} {va} a la fiesta. El caballito {galopa}, pero no {puede} pasar. Ana {escucha} la música y {baila} con el caballito.',
+  en:'Cumbia is a very popular music in Latin America. It is part of the culture of many countries. Today there is a cumbia party. A little horse goes to the party. The little horse gallops, but he can’t pass. Ana listens to the music and dances with the little horse.'},
+ {text:'Panamá es un {país} de Centroamérica. En Panamá hay un {canal} famoso que conecta dos {océanos}. En la {historia}, el {personaje} {abre} la puerta. El {reloj} marca la hora: {son} las ocho y {media} de la mañana. La puerta {nunca} cierra.',
+  en:'Panama is a country in Central America. In Panama there is a famous canal that connects two oceans. In the story, the character opens the door. The clock shows the time: it is eight thirty in the morning. The door never closes.'},
+ {text:'Justin está en la {universidad}. Él {toma} una {clase} de Biología y {habla} dos {idiomas}: español e inglés. Justin {quiere} {ser} {médico} {porque} la Biología es su clase favorita. Después de la {licenciatura}, él quiere la maestría y el doctorado.',
+  en:'Justin is at the university. He takes a Biology class and speaks two languages: Spanish and English. Justin wants to be a doctor because Biology is his favorite class. After the bachelor’s degree, he wants the master’s and the doctorate.'}
+];
+const todayStr=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const SHOT='<details class="tips"><summary>How to take a screenshot</summary><ul>'+
+  '<li><b>Windows:</b> press the Windows key + Shift + S, then drag over the screen.</li>'+
+  '<li><b>Mac:</b> press Shift + Command + 3 (whole screen) or Shift + Command + 4 (part of the screen).</li>'+
+  '<li><b>Chromebook:</b> press Ctrl + the Show windows key (the key with two rectangles).</li>'+
+  '<li><b>iPhone or iPad:</b> press the side (or top) button and the volume up button together. On a model with a Home button, press Home and the side button.</li>'+
+  '<li><b>Android:</b> press the power button and the volume down button together.</li></ul></details>';
+let studentName='';
+const chipsHTML=(labels,active)=>labels.map((l,i)=>'<button type="button" class="tab" data-c="'+i+'" aria-pressed="'+(i===active)+'">'+l+'</button>').join('');
+function keepFocus(root,fn){
+  const a=document.activeElement; let sel=null;
+  if(a&&root.contains(a)){
+    if(a.dataset.i!==undefined)sel='[data-i="'+a.dataset.i+'"]';
+    else if(a.dataset.b!==undefined)sel='[data-b="'+a.dataset.b+'"]';
+    else if(a.dataset.t!==undefined)sel='[data-t="'+a.dataset.t+'"]';
+    else if(a.dataset.a!==undefined)sel='[data-a="'+a.dataset.a+'"]';
+  }
+  fn();
+  if(sel){const n=root.querySelector(sel);if(n){try{n.focus({preventScroll:true});}catch(e){}}}
+}
+const nameBox=id=>'<p><label for="'+id+'">Name: </label><input id="'+id+'" class="name-in" type="text" autocomplete="off" placeholder="Type your name"></p>';
+
+/* ----- Activity 1: Completa el párrafo ----- */
+const clRoot=document.getElementById('cl-root'), clChips=document.getElementById('cl-chips');
+const cl={mode:0,u:0,parts:[],answers:[],tokens:[],placed:[],sel:-1,checked:false,fix:false,hint:false};
+function clNew(mode){
+  cl.mode=mode; cl.u=mode===5?Math.floor(Math.random()*UNITS.length):mode;
+  cl.parts=CLOZE[cl.u].text.split(/\{([^}]+)\}/);
+  cl.answers=cl.parts.filter((_,i)=>i%2===1);
+  let idx;
+  for(let t=0;t<3000;t++){
+    idx=shuffle(cl.answers.map((_,i)=>i));
+    /* the bank must not follow the order of the blanks */
+    if(idx.every((v,p)=>v!==p)&&idx.every((v,p)=>p===0||Math.abs(v-idx[p-1])!==1))break;
+  }
+  cl.tokens=idx.map(i=>cl.answers[i]);
+  cl.placed=cl.answers.map(()=>-1);
+  cl.sel=-1; cl.checked=false; cl.fix=false; cl.hint=false;
+  clChips.innerHTML=chipsHTML(UNITS.map(u=>u.tab).concat(['Al azar']),mode);
+  clRender();
+}
+function clRender(){
+  let b=0;
+  const text=cl.parts.map((p,i)=>{
+    if(i%2===0)return p;
+    const bi=b++, t=cl.placed[bi], w=t>=0?cl.tokens[t]:'';
+    let cls='blank'+(t>=0?' filled':''), extra='';
+    if(cl.checked){
+      const ok=w===cl.answers[bi];
+      cls+=ok?' ok':' no';
+      if(!ok&&cl.fix)extra='<span class="fix"> → '+cl.answers[bi]+'</span>';
+    }
+    return '<button type="button" class="'+cls+'" data-b="'+bi+'" aria-label="Blank '+(bi+1)+(w?': '+w:', empty')+'">'+(w||(bi+1))+extra+'</button>';
+  }).join('');
+  const used=new Set(cl.placed);
+  const bank=cl.tokens.map((w,t)=>used.has(t)?'':'<button type="button" class="tok'+(cl.sel===t?' sel':'')+'" draggable="true" data-t="'+t+'">'+w+'</button>').join('');
+  const score=cl.placed.filter((t,bi)=>t>=0&&cl.tokens[t]===cl.answers[bi]).length;
+  const wrong=cl.checked&&score<cl.answers.length;
+  const res=cl.checked?
+    '<div class="result on" id="cl-res"><div class="score">'+score+' / '+cl.answers.length+'</div>'+
+    '<p class="meta">'+UNITS[cl.u].tab+' · '+UNITS[cl.u].title+' · '+todayStr()+'</p>'+nameBox('cl-nm')+
+    '<p><strong>'+(score===cl.answers.length?'Perfect! ':'')+'Take a screenshot now to save your answers.</strong></p>'+SHOT+'</div>':'';
+  keepFocus(clRoot,()=>{
+    clRoot.innerHTML=res+
+      '<h3>Word bank</h3><div class="bank">'+(bank||'<p class="done">All words are placed. Press Check!</p>')+'</div>'+
+      '<p class="cloze" lang="es">'+text+'</p>'+
+      '<div class="actions"><button type="button" class="btn" data-a="check">Check</button><button type="button" class="btn" data-a="again">Try again</button>'+
+      (wrong?'<button type="button" class="btn" data-a="fix">'+(cl.fix?'Hide':'Show')+' correct answers</button>':'')+'</div>'+
+      '<details class="hint"'+(cl.hint?' open':'')+'><summary>Need a hint? Show the English</summary><p>'+CLOZE[cl.u].en+'</p></details>';
+    const nm=document.getElementById('cl-nm'); if(nm)nm.value=studentName;
+  });
+}
+clChips.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)clNew(+c.dataset.c);});
+clRoot.addEventListener('click',e=>{
+  const tk=e.target.closest('.tok'), bl=e.target.closest('.blank'), ac=e.target.closest('[data-a]');
+  if(tk){cl.sel=cl.sel===+tk.dataset.t?-1:+tk.dataset.t;clRender();return;}
+  if(bl){
+    const b=+bl.dataset.b;
+    if(cl.sel>=0){cl.placed[b]=cl.sel;cl.sel=-1;}
+    else if(cl.placed[b]>=0){cl.placed[b]=-1;}
+    else return;
+    cl.checked=false;cl.fix=false;clRender();return;
+  }
+  if(ac){
+    const a=ac.dataset.a;
+    if(a==='check'){cl.checked=true;clRender();const r=document.getElementById('cl-res');if(r){try{r.scrollIntoView({block:'nearest'});}catch(err){}}}
+    else if(a==='again')clNew(cl.mode);
+    else if(a==='fix'){cl.fix=!cl.fix;clRender();}
+  }
+});
+clRoot.addEventListener('input',e=>{if(e.target.id==='cl-nm')studentName=e.target.value;});
+clRoot.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('hint'))cl.hint=e.target.open;},true);
+clRoot.addEventListener('dragstart',e=>{
+  const tk=e.target.closest('.tok'); if(!tk)return;
+  e.dataTransfer.setData('text/plain',tk.dataset.t); e.dataTransfer.effectAllowed='move'; cl.sel=-1;
+});
+clRoot.addEventListener('dragover',e=>{const b=e.target.closest('.blank');if(b){e.preventDefault();b.classList.add('over');}});
+clRoot.addEventListener('dragleave',e=>{const b=e.target.closest('.blank');if(b)b.classList.remove('over');});
+clRoot.addEventListener('drop',e=>{
+  const b=e.target.closest('.blank'); if(!b)return;
+  e.preventDefault();
+  const t=parseInt(e.dataTransfer.getData('text/plain'),10); if(isNaN(t))return;
+  cl.placed[+b.dataset.b]=t; cl.sel=-1; cl.checked=false; cl.fix=false; clRender();
+});
+
+/* ----- Activity 2: Juego de memoria ----- */
+const mmRoot=document.getElementById('mm-root'), mmChips=document.getElementById('mm-chips');
+const mm={mode:5,cards:[],pairs:[],up:[],lock:false,moves:0,matched:0,t0:0,tEnd:0,timer:null,done:false};
+const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const isNum=s=>/^\d+$/.test(s);
+function mmPool(mode){
+  const units=mode===5?UNITS:[UNITS[mode]], out=[], seenA=new Set(), seenB=new Set();
+  const add=(es,en)=>{
+    const a=String(es).trim(), b=String(en).trim();
+    if(a.length>26||b.length>30)return;
+    const ka=a.toLowerCase(), kb=b.toLowerCase();
+    if(seenA.has(ka)||seenB.has(kb))return;
+    seenA.add(ka);seenB.add(kb);out.push([a,b]);
+  };
+  units.forEach(u=>u.sections.forEach(s=>{
+    if(s.k==='pairs')(s.items?[s.items]:s.groups.map(g=>g[1])).forEach(l=>l.forEach(r=>add(r[0],r[1])));
+    else if(s.k==='ex')s.groups.forEach(g=>g[1].forEach(r=>add(r[0],r[1])));
+    else if(s.k==='nums')s.groups.forEach(g=>g[1].forEach(n=>add(n[1],n[0])));
+  }));
+  return out;
+}
+function mmNew(mode){
+  clearInterval(mm.timer);
+  Object.assign(mm,{mode:mode,up:[],lock:false,moves:0,matched:0,t0:0,tEnd:0,timer:null,done:false});
+  mm.pairs=shuffle(mmPool(mode)).slice(0,8);
+  mm.cards=shuffle(mm.pairs.flatMap((p,i)=>[{id:i,side:'ES',txt:p[0],state:0},{id:i,side:isNum(p[1])?'#':'EN',txt:p[1],state:0}]));
+  mmChips.innerHTML=chipsHTML(UNITS.map(u=>u.tab).concat(['Todo el midterm']),mode);
+  mmRender();
+}
+function mmSecs(){return mm.t0?Math.floor(((mm.done?mm.tEnd:Date.now())-mm.t0)/1000):0;}
+function mmRender(){
+  const label=mm.mode===5?'Todo el midterm':UNITS[mm.mode].tab+' · '+UNITS[mm.mode].title;
+  const cards=mm.cards.map((c,i)=>{
+    const open=c.state!==0;
+    return '<button type="button" class="mc '+(c.side==='ES'?'mc-es':'mc-en')+(c.state===1?' up':'')+(c.state===2?' hit':'')+'" data-i="'+i+'" aria-label="'+(open?c.side+': '+c.txt+(c.state===2?' (matched)':''):'Card '+(i+1)+', face down')+'">'+
+      (open?'<span class="lang">'+c.side+'</span><span class="txt"'+(c.side==='ES'?' lang="es"':'')+'>'+c.txt+'</span>':'<span class="q" aria-hidden="true">¿?</span>')+'</button>';
+  }).join('');
+  const res=mm.done?
+    '<div class="result on"><div class="score">All '+mm.pairs.length+' pairs matched!</div>'+
+    '<p class="meta">'+label+' · '+mm.moves+' moves · '+fmtT(mmSecs())+' · '+todayStr()+'</p>'+nameBox('mm-nm')+
+    '<p><strong>Take a screenshot now to save your pairs.</strong></p>'+SHOT+
+    '<ul class="pairlist">'+mm.pairs.map(p=>'<li><b lang="es">'+p[0]+'</b> = '+p[1]+'</li>').join('')+'</ul></div>':'';
+  keepFocus(mmRoot,()=>{
+    mmRoot.innerHTML=res+
+      '<p class="status" aria-live="polite">Moves: <b>'+mm.moves+'</b> · Time: <b id="mm-time">'+fmtT(mmSecs())+'</b> · Pairs: <b>'+mm.matched+' / '+mm.pairs.length+'</b></p>'+
+      '<div class="board">'+cards+'</div>'+
+      '<div class="actions"><button type="button" class="btn" data-a="new">New game</button></div>';
+    const nm=document.getElementById('mm-nm'); if(nm)nm.value=studentName;
+  });
+}
+function mmTick(){const el=document.getElementById('mm-time');if(el&&!mm.done)el.textContent=fmtT(mmSecs());}
+mmChips.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)mmNew(+c.dataset.c);});
+mmRoot.addEventListener('input',e=>{if(e.target.id==='mm-nm')studentName=e.target.value;});
+mmRoot.addEventListener('click',e=>{
+  const ac=e.target.closest('[data-a]');
+  if(ac&&ac.dataset.a==='new'){mmNew(mm.mode);return;}
+  const c=e.target.closest('.mc'); if(!c||mm.lock||mm.done)return;
+  const i=+c.dataset.i, cd=mm.cards[i]; if(cd.state!==0)return;
+  if(!mm.t0){mm.t0=Date.now();mm.timer=setInterval(mmTick,500);}
+  cd.state=1; mm.up.push(i);
+  if(mm.up.length===2){
+    mm.moves++;
+    const a=mm.up[0], b=mm.up[1];
+    if(mm.cards[a].id===mm.cards[b].id){
+      mm.cards[a].state=2; mm.cards[b].state=2; mm.matched++; mm.up=[];
+      if(mm.matched===mm.pairs.length){mm.done=true;mm.tEnd=Date.now();clearInterval(mm.timer);}
+    }else{
+      mm.lock=true;
+      setTimeout(()=>{mm.cards[a].state=0;mm.cards[b].state=0;mm.up=[];mm.lock=false;mmRender();},1000);
+    }
+  }
+  mmRender();
+});
+clNew(0);
+mmNew(5);
+
 /* ---------- Views (hash routing) ---------- */
-const VIEWS={'inicio':'home','espanol-uno':'uno','espanol-dos':'dos','guia-de-estudio':'guia'};
-const HASH={home:'inicio',uno:'espanol-uno',dos:'espanol-dos',guia:'guia-de-estudio'};
-const NAMES={uno:'Español Uno',dos:'Español Dos',guia:'Midterm Exam 2026 - Guía de Estudio'};
+const VIEWS={'inicio':'home','espanol-uno':'uno','espanol-dos':'dos','guia-de-estudio':'guia','actividad-1':'act1','actividad-2':'act2'};
+const HASH={home:'inicio',uno:'espanol-uno',dos:'espanol-dos',guia:'guia-de-estudio',act1:'actividad-1',act2:'actividad-2'};
+const NAMES={uno:'Español Uno',dos:'Español Dos',guia:'Midterm Exam 2026 - Guía de Estudio',act1:'Completa el párrafo',act2:'Juego de memoria'};
 function show(v,focus){
   document.body.dataset.view=v;
   document.title=(NAMES[v]?NAMES[v]+' · ':'')+'Clase de Español de Mr. Lopez';
-  const active=v==='guia'?'uno':v;
+  const active=(v==='guia'||v==='act1'||v==='act2')?'uno':v;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   try{window.scrollTo(0,0);}catch(e){}
   if(focus){const h=document.querySelector('#v-'+v+' h1');if(h){try{h.focus({preventScroll:true});}catch(e){}}}
