@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase de Español de Mr. Lopez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* Plan: the Argentine flag is the layout (celeste / white / celeste bands, Sol de Mayo in the middle). Fileteado porteño cues: outlined display type with a yellow painted shadow, scroll flourishes, double-ruled cards. One visual world, single theme by choice. */
+:root{--celeste:#74ACDF;--celeste-pale:#EAF4FB;--azul:#1D5A93;--ink:#12304F;--sol:#F6B40E;--line:#BBD3E8;--bg:#F5FAFE;--display:"Shrikhand","Rye",Georgia,serif;--body:"Alegreya Sans","Trebuchet MS",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.125rem/1.55 var(--body)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+a{color:var(--azul)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--sol)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="fh" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M148 14H22"/>
+      <path d="M112 14C112 5 101 1 95 6C90 10 94 16 99 13"/>
+      <path d="M72 14C72 23 61 27 55 22C50 18 54 12 59 15"/>
+      <path d="M132 14C129 9 124 8 120 11"/>
+      <circle cx="15" cy="14" r="2.6" fill="currentColor" stroke="none"/>
+    </g>
+    <symbol id="fil" viewBox="0 0 320 28">
+      <use href="#fh"/>
+      <use href="#fh" transform="translate(320 0) scale(-1 1)"/>
+      <circle cx="160" cy="14" r="5.5" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+.top{background:#fff;border-bottom:4px solid var(--celeste)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.2rem;line-height:1.1;color:var(--ink);text-decoration:none}
+.brand .sun{width:38px;height:38px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:7px 15px;border-radius:999px;font-weight:800;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.nav a:hover{border-color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--sol);border-color:var(--ink)}
+.sun{display:inline-block;line-height:0}
+.sun svg{width:100%;height:100%}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" data-go="home"><span class="sun" data-sun="38"></span><span>Clase de Español de Mr. Lopez</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio" data-go="home" data-nav="home">Inicio</a>
+      <a href="#espanol-uno" data-go="uno" data-nav="uno">Español Uno</a>
+      <a href="#espanol-dos" data-go="dos" data-nav="dos">Español Dos</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.view{display:none;min-height:60vh}
+body[data-view="home"] #v-home,body[data-view="uno"] #v-uno,body[data-view="dos"] #v-dos,body[data-view="guia"] #v-guia{display:block}
+.title{--o:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink);color:var(--celeste);font-size:clamp(2.5rem,9.5vw,4.8rem);line-height:1.04;text-shadow:var(--o),5px 6px 0 var(--sol);margin:6px 0 14px;padding:0 6px}
+.eyebrow{margin:0;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.9rem}
+.fil{display:block;width:min(320px,72%);height:auto;margin:0 auto 6px}
+.band-top{background:var(--celeste);padding:20px 0 16px;text-align:center}
+.band-top .fil{color:#fff}
+.band-mid{background:#fff;padding:26px 0 34px;text-align:center}
+.band-mid .sun{width:150px;height:150px}
+.lede{margin:0;font-size:1.25rem;font-weight:700;color:var(--azul)}
+.band-bot{background:var(--celeste);padding:28px 0 36px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;max-width:740px;margin:0 auto}
+.big{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;background:#fff;color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:14px;padding:16px 22px;box-shadow:6px 6px 0 var(--sol);transition:transform .15s,box-shadow .15s}
+.big:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--sol)}
+.big-k{grid-column:1;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--azul)}
+.big-t{grid-column:1;font-family:var(--display);font-size:2rem;line-height:1.1}
+.big-a{grid-row:1/3;grid-column:2;font-size:2rem;font-weight:800;color:var(--azul)}
+</style>
+<main id="v-home" class="view">
+  <section class="flag" aria-labelledby="h-title">
+    <div class="band-top">
+      <div class="wrap">
+        <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+        <p class="eyebrow">Bienvenidos · Welcome</p>
+      </div>
+    </div>
+    <div class="band-mid">
+      <div class="wrap">
+        <div class="sun" data-sun="150" aria-hidden="true"></div>
+        <h1 id="h-title" class="title" tabindex="-1">Clase de Español de Mr. Lopez</h1>
+        <p class="lede">Spanish 1 and Spanish 2 · Español Uno y Español Dos</p>
+      </div>
+    </div>
+    <div class="band-bot">
+      <div class="wrap cta">
+        <a class="big" href="#espanol-uno" data-go="uno"><span class="big-k">Spanish 1</span><span class="big-t">Español Uno</span><span class="big-a" aria-hidden="true">→</span></a>
+        <a class="big" href="#espanol-dos" data-go="dos"><span class="big-k">Spanish 2</span><span class="big-t">Español Dos</span><span class="big-a" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .intro{padding:46px 0 8px}
+  .h2{font-size:clamp(1.7rem,4.6vw,2.4rem);color:var(--azul);margin:0 0 10px;line-height:1.15}
+  .lead{max-width:64ch;font-size:1.25rem;margin:0 0 8px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:20px;margin:24px 0 0}
+  .tile{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:18px 20px 20px;box-shadow:5px 5px 0 var(--celeste);position:relative}
+  .tile::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--sol);border-radius:8px;pointer-events:none}
+  .tile h3{font-size:1.3rem;color:var(--azul);line-height:1.2}
+  .tile .k{display:block;margin:2px 0 8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+  .tile p{margin:0}
+  .news{padding:40px 0 48px}
+  .feed{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+  .feed li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 18px;align-items:baseline;background:#fff;border-left:8px solid var(--sol);border-radius:4px 12px 12px 4px;padding:14px 18px;box-shadow:0 2px 0 var(--line)}
+  .feed time{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--azul)}
+  @media (max-width:560px){.feed li{grid-template-columns:1fr}}
+  </style>
+  <section class="intro wrap" aria-labelledby="h-intro">
+    <h2 id="h-intro" class="h2">Aquí vas a encontrar cosas útiles</h2>
+    <p class="lead">This is the home base for our Spanish 1 and Spanish 2 classes. Study guides, target structures, vocabulary and review materials live here. New things get added all the time, so check back often.</p>
+    <div class="tiles">
+      <article class="tile"><h3>Guías de estudio</h3><span class="k">Study guides</span><p>Organized unit by unit, so you know exactly what to review before each exam.</p></article>
+      <article class="tile"><h3>Estructuras y vocabulario</h3><span class="k">Target structures</span><p>The key sentences, verbs and words from every unit, all in one place.</p></article>
+      <article class="tile"><h3>Modo práctica</h3><span class="k">Test yourself</span><p>Hide the English and quiz yourself. Tap a blurred answer to reveal it.</p></article>
+      <article class="tile"><h3>Siempre algo nuevo</h3><span class="k">Always updating</span><p>Materials are posted throughout the year. Look at Novedades to see what just arrived.</p></article>
+    </div>
+  </section>
+  <section class="news wrap" aria-labelledby="h-news">
+    <h2 id="h-news" class="h2">Novedades</h2>
+    <p class="lead">Lo último que se agregó · What was added most recently.</p>
+    <ul class="feed">
+      <li><time datetime="2026-12-03">3 dic 2026</time><div><strong>Español Uno:</strong> Midterm Exam 2026 - Guía de Estudio (Study Guide) is up, with the target structures for Units 1, 2, 2.5, 3 and 4. <a href="#guia-de-estudio" data-go="guia">Abrir la guía</a></div></li>
+      <li><time>Próximamente</time><div><strong>Español Dos:</strong> materials are on the way.</div></li>
+    </ul>
+  </section>
+</main>
+
+<style>
+.banner{background:var(--celeste);padding:18px 0 28px;text-align:center}
+.banner .fil{color:#fff;margin-bottom:10px}
+.banner .title{color:#fff;font-size:clamp(2.2rem,8vw,3.8rem);--o:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink),0 -1.5px 0 var(--ink),0 1.5px 0 var(--ink),-1.5px 0 0 var(--ink),1.5px 0 0 var(--ink);text-shadow:var(--o),4px 5px 0 var(--sol);margin:4px 0 12px}
+.banner .sub{margin:0;font-weight:800;font-size:1.15rem}
+.crumbs{margin:0 0 6px;font-weight:700;font-size:1rem}
+.crumbs a{color:var(--ink)}
+.listing{padding:36px 20px 56px}
+.resource{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;background:#fff;color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:14px;padding:18px 22px;box-shadow:6px 6px 0 var(--sol);margin:20px 0 0;transition:transform .15s,box-shadow .15s}
+a.resource:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--sol)}
+.resource .sun{width:72px;height:72px}
+.resource .tag{display:block;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--azul)}
+.resource strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3.6vw,1.8rem);line-height:1.2}
+.resource .desc{display:block;margin-top:4px}
+.resource .go{font-size:2rem;font-weight:800;color:var(--azul)}
+.resource.soon{border-style:dashed;box-shadow:none;background:transparent;grid-template-columns:minmax(0,1fr)}
+.resource.soon strong{font-size:1.3rem;color:var(--azul)}
+@media (max-width:520px){.resource{grid-template-columns:auto minmax(0,1fr)}.resource .go{display:none}.resource .sun{width:56px;height:56px}}
+</style>
+<main id="v-uno" class="view">
+  <section class="banner">
+    <div class="wrap">
+      <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+      <p class="crumbs"><a href="#inicio" data-go="home">Inicio</a> / Español Uno</p>
+      <h1 class="title" tabindex="-1">Español Uno</h1>
+      <p class="sub">Spanish 1 · Materiales y recursos</p>
+    </div>
+  </section>
+  <section class="listing wrap" aria-labelledby="h-mat">
+    <h2 id="h-mat" class="h2">Materiales</h2>
+    <a class="resource" href="#guia-de-estudio" data-go="guia">
+      <span class="sun" data-sun="72" aria-hidden="true"></span>
+      <span><span class="tag">Examen · Exam</span><strong>Midterm Exam 2026 - Guía de Estudio (Study Guide)</strong><span class="desc">Target structures for Units 1, 2, 2.5, 3 and 4.</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <div class="resource soon">
+      <div><span class="tag">Próximamente</span><strong>Más materiales en camino</strong><span class="desc">New resources for Español Uno will appear here during the year.</span></div>
+    </div>
+  </section>
+</main>
+
+<main id="v-dos" class="view">
+  <section class="banner">
+    <div class="wrap">
+      <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+      <p class="crumbs"><a href="#inicio" data-go="home">Inicio</a> / Español Dos</p>
+      <h1 class="title" tabindex="-1">Español Dos</h1>
+      <p class="sub">Spanish 2 · Materiales y recursos</p>
+    </div>
+  </section>
+  <section class="listing wrap" aria-labelledby="h-mat2">
+    <h2 id="h-mat2" class="h2">Materiales</h2>
+    <div class="resource soon">
+      <div><span class="tag">Próximamente</span><strong>Estamos preparando este espacio</strong><span class="desc">We are building this page. Materials for Español Dos will be posted here as soon as they are ready.</span></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.guide{padding:30px 20px 60px}
+.intro-g{max-width:66ch;margin:0 0 20px}
+.controls{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin:0 0 26px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{font:800 1.05rem var(--body);color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
+.tab:hover{background:var(--celeste-pale)}
+.tab[aria-selected="true"]{background:var(--sol);box-shadow:3px 3px 0 var(--ink)}
+.practice-t{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 16px;cursor:pointer;max-width:340px}
+.practice-t input{width:24px;height:24px;accent-color:var(--azul);flex:none;cursor:pointer}
+.practice-t b{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem;line-height:1.1;color:var(--azul)}
+.practice-t small{display:block;font-size:.95rem;line-height:1.2}
+.uhead{display:flex;align-items:center;gap:20px;margin:0 0 24px}
+.badge{flex:none;display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--sol);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--celeste);font-family:var(--display);font-size:2rem;line-height:1}
+.uhead .eyebrow{color:var(--azul)}
+.uhead h2{font-size:clamp(1.9rem,5.4vw,2.8rem);line-height:1.1;color:var(--ink)}
+.uhead p{margin:4px 0 0}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:22px 24px 20px;box-shadow:5px 5px 0 var(--celeste);margin:0 0 26px;position:relative}
+.card::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--sol);border-radius:8px;pointer-events:none}
+.card>*{position:relative}
+.card h3{font-size:1.55rem;line-height:1.2;color:var(--azul);padding-bottom:10px;margin:0 0 14px;background:linear-gradient(var(--sol),var(--sol)) left bottom/70px 4px no-repeat}
+.card h4{font-size:1.15rem;color:var(--ink);margin:18px 0 8px;line-height:1.25}
+.card h4:first-child{margin-top:0}
+.card p{margin:0 0 10px}
+.card ul,.card ol{margin:0 0 12px;padding-left:1.3em}
+.card li{margin:4px 0}
+.pairs{margin:0;columns:2 330px;column-gap:40px}
+.pairs>div{break-inside:avoid;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pairs dt{font-weight:800;font-size:1.15rem}
+.pairs dd{margin:0;color:var(--azul)}
+.pairs+h4{margin-top:22px}
+.verbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.verb{border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--celeste-pale)}
+.verb h4{margin:0 0 2px;font-size:1.3rem}
+.verb .vn{margin:0 0 8px;font-size:.95rem}
+.verb table{width:100%;border-collapse:collapse}
+.verb th,.verb td{text-align:left;padding:5px 6px;border-top:1px solid var(--line);vertical-align:baseline}
+.verb th{font-weight:500;font-size:.95rem;width:34%}
+.verb td:nth-child(2){font-weight:800;font-size:1.1rem;color:var(--ink)}
+.verb td:nth-child(3){color:var(--azul);font-size:.98rem}
+.grid3{display:grid}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:4px 20px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row3.qa{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,.6fr)}
+.row3.head{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--azul);border-bottom:2px solid var(--celeste);padding-top:0}
+.row3 b{font-weight:800}
+.row3 .sm{display:block;font-size:.95rem;color:var(--azul)}
+@media (max-width:720px){.row3,.row3.qa{grid-template-columns:minmax(0,1fr)}.row3.head{display:none}.row3>div[data-l]:not(:empty)::before{content:attr(data-l);display:block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--azul)}}
+.nums{display:flex;flex-wrap:wrap;gap:10px}
+.num{display:grid;gap:0;min-width:104px;text-align:center;background:var(--celeste-pale);border:2px solid var(--line);border-radius:10px;padding:8px 10px 7px}
+.num .d{font-family:var(--display);font-size:1.45rem;line-height:1.15;color:var(--azul)}
+.num .w{font-weight:800;font-size:1.05rem}
+.num .p{font-size:.8rem;letter-spacing:.04em;color:var(--ink)}
+.tip{background:var(--celeste-pale);border-left:6px solid var(--sol);border-radius:4px 10px 10px 4px;padding:10px 14px;margin:6px 0 12px}
+.formula{font-weight:800;text-align:center;background:var(--celeste-pale);border:2px dashed var(--celeste);border-radius:10px;padding:10px 14px}
+.mini{width:100%;border-collapse:collapse;margin:0 0 12px}
+.mini th,.mini td{text-align:left;padding:6px 8px;border-bottom:1px dashed var(--line)}
+.mini th{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);border-bottom:2px solid var(--celeste)}
+.scroll-x{overflow-x:auto}
+.pager{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;margin:10px 0 0}
+.btn{font:800 1.05rem var(--body);color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 20px;min-height:46px;box-shadow:4px 4px 0 var(--sol);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--sol)}
+.btn.next{margin-left:auto}
+.back{margin:30px 0 0}
+.practice .en{color:transparent!important;text-shadow:0 0 9px rgba(18,48,79,.65);background:rgba(116,172,223,.2);border-radius:4px;cursor:pointer;user-select:none}
+.practice .en.shown{color:inherit!important;text-shadow:none;background:none;user-select:auto}
+</style>
+<main id="v-guia" class="view">
+  <section class="banner">
+    <div class="wrap">
+      <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+      <p class="crumbs"><a href="#inicio" data-go="home">Inicio</a> / <a href="#espanol-uno" data-go="uno">Español Uno</a> / Guía de Estudio</p>
+      <h1 class="title" tabindex="-1">Midterm Exam 2026</h1>
+      <p class="sub">Guía de Estudio · Study Guide</p>
+    </div>
+  </section>
+  <section class="guide wrap" aria-label="Guía de estudio">
+    <p class="intro-g lead">Target structures for Units 1, 2, 2.5, 3 and 4. Pick a unit, learn the Spanish, then check the English.</p>
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Unidades" id="tabs"></div>
+      <label class="practice-t" for="practice"><input type="checkbox" id="practice"><span><b>Modo práctica</b><small>Hide the English. Tap a blurred answer to reveal it.</small></span></label>
+    </div>
+    <div id="panel" role="tabpanel" aria-live="polite"></div>
+    <p class="back"><a href="#espanol-uno" data-go="uno">← Volver a Español Uno</a></p>
+  </section>
+</main>
+
+<style>
+.foot{border-top:4px solid var(--celeste);background:#fff;text-align:center;padding:22px 0 28px}
+.foot .fil{color:var(--celeste);margin-bottom:8px}
+.foot p{margin:0;font-weight:700}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <svg class="fil" viewBox="0 0 320 28" aria-hidden="true"><use href="#fil"/></svg>
+    <p>Clase de Español de Mr. Lopez · Esta página se actualiza constantemente</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Sol de Mayo (generated) ---------- */
+function sunSVG(px){
+  const ink='#12304F', sol='#F6B40E', step=Math.PI/16;
+  let g='';
+  for(let i=0;i<32;i++){
+    const a=i*step-Math.PI/2;
+    if(i%2===0){
+      const p=(r,da)=>(r*Math.cos(a+da)).toFixed(1)+','+(r*Math.sin(a+da)).toFixed(1);
+      g+='<polygon points="'+p(36,-0.11)+' '+p(96,0)+' '+p(36,0.11)+'" fill="'+sol+'" stroke="'+ink+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    }else{
+      let d='';
+      for(let k=0;k<=20;k++){
+        const t=k/20, r=36+t*52, off=4.2*Math.sin(t*Math.PI*3);
+        const x=r*Math.cos(a)-off*Math.sin(a), y=r*Math.sin(a)+off*Math.cos(a);
+        d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      }
+      g+='<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+sol+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+  }
+  g+='<circle r="33" fill="'+sol+'" stroke="'+ink+'" stroke-width="3"/><circle r="26.5" fill="none" stroke="'+ink+'" stroke-width="1.4"/>';
+  g+='<ellipse cx="-9" cy="-7" rx="2.4" ry="3.3" fill="'+ink+'"/><ellipse cx="9" cy="-7" rx="2.4" ry="3.3" fill="'+ink+'"/>';
+  g+='<path d="M0 -4L-2.6 6.5L2.6 6.5" fill="none" stroke="'+ink+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  g+='<path d="M-10 13Q0 21 10 13" fill="none" stroke="'+ink+'" stroke-width="2.2" stroke-linecap="round"/>';
+  return '<svg viewBox="-100 -100 200 200" width="'+px+'" height="'+px+'" aria-hidden="true">'+g+'</svg>';
+}
+document.querySelectorAll('[data-sun]').forEach(el=>{el.innerHTML=sunSVG(+el.dataset.sun)});
+
+/* ---------- Study guide content (edit here to update the guide) ---------- */
+const E=t=>'<span class="en">'+t+'</span>';
+const S=t=>'<span lang="es">'+t+'</span>';
+const ROWS=['yo','tú','él / ella / usted','nosotros(as)','ellos / ellas / ustedes'];
+const V=(inf,en,note,forms,gl)=>({inf,en,note,rows:ROWS.map((p,i)=>[p,forms[i],gl[i]])});
+const NUMS=(arr)=>arr;
+
+const UNITS=[
+{ tab:'Unidad 1', num:'1', title:'Dice', sub:'Introducing people and saying who they are, what they have, want and like.',
+  sections:[
+  { k:'pairs', t:'Target structures', items:[
+    ['Este es…','This is… (masculine)'],['Esta es…','This is… (feminine)'],['¿Cómo te llamas?','What is your name?'],['Me llamo…','My name is…'],['Se llama…','His / her name is…'],
+    ['Hay','there is / there are'],['Dice','s/he [it] says'],['Tiene','s/he [it] has'],['Quiere','s/he [it] wants'],['Es','s/he [it] is'],['el muchacho es…','the boy is…'],
+    ['el chico es…','the boy / guy is…'],['la muchacha es…','the girl is…'],['la chica es…','the girl is…'],['¿Qué te gusta?','What do you like?'],['Me gusta…','I like…'],['Le gusta…','s/he likes…'],
+    ['juega al…','s/he plays… (a sport)'],['Dicen','they say'],['Tienen','they have'],['Quieren','they want'],['Son','they are']
+  ]},
+  { k:'conj', t:'Spanish verb conjugation notes', verbs:[
+    V('SER','to be','descriptions, origin, identity',['soy','eres','es','somos','son'],['I am','you are','he / she is · you (formal) are','we are','they are · you all are']),
+    V('LLAMARSE','to call oneself','your name',['me llamo','te llamas','se llama','nos llamamos','se llaman'],['my name is','your name is','his / her name is','our names are','their names are']),
+    V('DECIR','to say / to tell','',['digo','dices','dice','decimos','dicen'],['I say','you say','he / she says','we say','they say']),
+    V('TENER','to have','',['tengo','tienes','tiene','tenemos','tienen'],['I have','you have','he / she has','we have','they have']),
+    V('QUERER','to want','',['quiero','quieres','quiere','queremos','quieren'],['I want','you want','he / she wants','we want','they want']),
+    V('JUGAR','to play','sports, games',['juego','juegas','juega','jugamos','juegan'],['I play','you play','he / she plays','we play','they play'])
+  ]},
+  { k:'html', t:'Me gusta vs. Le gusta', html:
+    '<ul><li>'+S('<b>me gusta</b>')+' = '+E('I like')+' → '+S('<i>Me gusta el chocolate.</i>')+' '+E('(I like chocolate.)')+'</li>'+
+    '<li>'+S('<b>le gusta</b>')+' = '+E('he / she likes · you (formal) like')+' → '+S('<i>A María le gusta bailar.</i>')+' '+E('(María likes to dance.)')+'</li></ul>'+
+    '<p class="tip"><b>Tip:</b> «Me» = to me. «Le» = to him / her / you (formal).</p>'+
+    '<p>Add <b>-n</b> to '+S('<i>gusta</i>')+' if the thing liked is <b>plural</b>:</p>'+
+    '<ul><li>'+S('Me gusta<b>n</b> los perros.')+' '+E('(I like dogs.)')+'</li><li>'+S('Le gusta<b>n</b> las flores.')+' '+E('(She likes flowers.)')+'</li></ul>' },
+  { k:'nums', t:'Los números en español (0–100)', groups:[
+    ['0–10',[[0,'cero','SEH-roh'],[1,'uno','OO-noh'],[2,'dos','dohs'],[3,'tres','trehs'],[4,'cuatro','KWA-troh'],[5,'cinco','SEEN-koh'],[6,'seis','says'],[7,'siete','SYEH-teh'],[8,'ocho','OH-choh'],[9,'nueve','NWEH-veh'],[10,'diez','dyehs']]],
+    ['11–15',[[11,'once','OHN-seh'],[12,'doce','DOH-seh'],[13,'trece','TREH-seh'],[14,'catorce','kah-TOR-seh'],[15,'quince','KEEN-seh']]],
+    ['16–19 (joined words)',[[16,'dieciséis','dyeh-see-SAYS'],[17,'diecisiete','dyeh-see-SYEH-teh'],[18,'dieciocho','dyeh-see-OH-choh'],[19,'diecinueve','dyeh-see-NWEH-veh']]],
+    ['20–29',[[20,'veinte','BAYN-teh'],[21,'veintiuno','BAYN-tee-OO-noh'],[22,'veintidós','BAYN-tee-dohs'],[23,'veintitrés','BAYN-tee-trehs'],[24,'veinticuatro','BAYN-tee-KWA-troh'],[25,'veinticinco','BAYN-tee-SEEN-koh'],[26,'veintiséis','BAYN-tee-SAYS'],[27,'veintisiete','BAYN-tee-SYEH-teh'],[28,'veintiocho','BAYN-tee-OH-choh'],[29,'veintinueve','BAYN-tee-NWEH-veh']]],
+    ['Tens (decenas)',[[30,'treinta','TRAIN-tah'],[40,'cuarenta','kwah-REN-tah'],[50,'cincuenta','seen-KWEN-tah'],[60,'sesenta','seh-SEN-tah'],[70,'setenta','seh-TEN-tah'],[80,'ochenta','oh-CHEN-tah'],[90,'noventa','noh-BEN-tah'],[100,'cien','SYEN']]]
+  ], after:
+    '<h4>How to form numbers 31–99</h4><p>Use tens + <b>y</b> + ones (y = “and”).</p>'+
+    '<ul><li>31 – '+S('treinta y uno')+' (TRAIN-tah ee OO-noh)</li><li>47 – '+S('cuarenta y siete')+' (kwah-REN-tah ee SYEH-teh)</li><li>88 – '+S('ochenta y ocho')+' (oh-CHEN-tah ee OH-choh)</li></ul>' },
+  { k:'pairs', t:'Los adjetivos', items:[
+    ['amigable','friendly'],['apasionado, apasionada','passionate'],['bueno, buena','good'],['capaz','capable'],['creativo, creativa','creative'],['divertido, divertida','fun'],['especial','special'],['feliz','happy'],
+    ['fuerte','strong'],['generoso, generosa','generous'],['hermoso, hermosa','beautiful'],['honesto, honesta','honest'],['ingenioso, ingeniosa','clever'],['increíble','incredible'],['inolvidable','unforgettable'],
+    ['inteligente','intelligent'],['invencible','invincible'],['leal','loyal'],['optimista','optimistic'],['orgulloso, orgullosa','proud'],['original','original'],['paciente','patient'],
+    ['poderoso, poderosa','powerful'],['positivo, positiva','positive'],['sabio, sabia','wise'],['sincero, sincera','sincere'],['suficiente','enough'],['talentoso, talentosa','talented'],['único, única','unique'],['valiente','brave'],['vibrante','vibrant']
+  ]}
+  ]},
+
+{ tab:'Unidad 2', num:'2', title:'La ropa', sub:'Clothes, colors, prices and opinions; walking, running and watching.',
+  sections:[
+  { k:'pairs', t:'Target structures', items:[
+    ['camina','walks'],['corre','runs'],['ve','sees'],['mira','watches / looks at'],['hacia','toward'],['¿Qué lleva?','What is s/he wearing?'],['¿De qué color(es) es / son?','What color(s) is it / are they?'],
+    ['¿Te gusta(n)?','Do you like it / them?'],['¿Le gusta(n)?','Does s/he like it / them?'],['el toro','the bull'],['rápidamente','quickly'],['Enfrente de','in front of'],['Por las calles','through the streets'],
+    ['El evento','the event'],['Los participantes','the participants'],['Escaparse','to escape'],['Pregunta','asks'],['Responde','answers'],
+    ['¿Cuánto cuesta / vale?','How much does it cost?'],['¿Tiene(n) … en la tienda? Está en…','Do you have … in the store? It is in…'],['¿Cómo me queda?','How does it fit me?'],['¿Cómo le queda?','How does it fit him / her?'],
+    ['¿Qué te gusta?','What do you like?'],['Me gusta(n)…','I like…'],['¿Qué prefiere / prefieres?','What do you / does s/he prefer?'],['Yo prefiero…','I prefer…'],
+    ['Extraordinario / extraordinaria','extraordinary'],['Nervioso / nerviosa','nervous'],['Famoso / famosa','famous'],['feroz','fierce (same for masculine and feminine; plural: feroces)'],['por fin','finally'],['de repente','suddenly']
+  ]},
+  { k:'conj', t:'Los verbos y sus conjugaciones', verbs:[
+    V('CAMINAR','to walk','',['camino','caminas','camina','caminamos','caminan'],['I walk','you walk','he / she walks','we walk','they walk']),
+    V('CORRER','to run','',['corro','corres','corre','corremos','corren'],['I run','you run','he / she runs','we run','they run']),
+    V('VER','to see','',['veo','ves','ve','vemos','ven'],['I see','you see','he / she sees','we see','they see']),
+    V('MIRAR','to watch','',['miro','miras','mira','miramos','miran'],['I watch','you watch','he / she watches','we watch','they watch'])
+  ]},
+  { k:'qa', t:'Questions & responses (Pregunta / Respuesta)', rows:[
+    ['¿Qué lleva?','What is s/he wearing?','Él / Ella lleva…','He / She is wearing…','Singular'],
+    ['¿De qué color es?','What color is it?','Es…','It is…','Singular'],
+    ['¿De qué colores son?','What color are they?','Son…','They are…','Plural'],
+    ['¿Te gusta?','Do you like it?','Sí, me gusta. / No, no me gusta.','Yes, I like it. / No, I don’t like it.','Singular'],
+    ['¿Te gustan?','Do you like them?','Sí, me gustan. / No, no me gustan.','Yes, I like them. / No, I don’t like them.','Plural'],
+    ['¿Le gusta?','Does s/he like it?','Sí, le gusta. / No, no le gusta.','Yes, s/he likes it. / No, s/he doesn’t like it.','Singular'],
+    ['¿Le gustan?','Does s/he like them?','Sí, le gustan. / No, no le gustan.','Yes, s/he likes them. / No, s/he doesn’t like them.','Plural'],
+    ['¿Cuánto cuesta?','How much does it cost?','Cuesta…','It costs…','Singular'],
+    ['¿Cuánto cuestan?','How much do they cost?','Cuestan…','They cost…','Plural'],
+    ['¿Tiene ___ en la tienda?','Do you have ___ in the store?','Sí, está en… / No, no está en…  o  Sí, están en… / No, no están en…','Yes, it is in… / No, it is not in…  or  Yes, they are in… / No, they are not in…',''],
+    ['¿Cómo me queda?','How does it fit me?','Te queda bien / mal.','It fits you well / badly.',''],
+    ['¿Cómo le queda?','How does it fit him / her?','Le queda bien / mal.','It fits him / her well / badly.','Singular'],
+    ['¿Qué te gusta?','What do you like?','Me gusta… / Me gustan…','I like… (it) / I like… (them)','Singular or plural'],
+    ['¿Qué prefieres?','What do you prefer?','Prefiero…','I prefer…','']
+  ]},
+  { k:'html', t:'Quick tip', html:'<p class="tip">When it comes to verbs <b>only</b>: an <b>-a</b> ending = singular ('+S('me gusta, cuesta')+'). An <b>-an</b> ending = plural ('+S('me gustan, cuestan')+').</p>' },
+  { k:'pairs', t:'Spanish clothing vocabulary (La ropa)', groups:[
+    ['Everyday clothing',[['la camiseta','t-shirt'],['la camisa','shirt (button-down)'],['los pantalones','pants'],['los pantalones cortos','shorts'],['el vestido','dress'],['la falda','skirt'],['los zapatos','shoes'],['las zapatillas / los tenis','sneakers']]],
+    ['Cold weather clothing (Invierno)',[['el suéter','sweater'],['la chaqueta','jacket'],['el abrigo','coat'],['la bufanda','scarf'],['los guantes','gloves'],['el gorro','winter hat'],['las botas','boots']]],
+    ['Warm weather clothing (Verano)',[['el traje de baño','swimsuit'],['las sandalias','sandals'],['las gafas de sol','sunglasses'],['la gorra','cap / hat'],['la camiseta sin mangas','tank top']]],
+    ['Rainy weather (Primavera)',[['el impermeable','raincoat'],['las botas de lluvia','rain boots'],['el paraguas','umbrella']]],
+    ['Fall / transition weather (Otoño)',[['la sudadera','hoodie / sweatshirt'],['la chaqueta ligera','light jacket'],['los jeans','jeans']]],
+    ['Accessories',[['el sombrero','hat (wide-brimmed)'],['el cinturón','belt'],['el reloj','watch'],['el bolso','purse / bag']]]
+  ]},
+  { k:'html', t:'Notes for students', html:'<ul><li>«La ropa» = clothing.</li><li>'+S('el / la / los / las')+' show gender and singular / plural.</li><li>If it ends in <b>-s</b>, it is usually plural ('+S('los zapatos, las sandalias')+').</li></ul>' }
+  ]},
+
+{ tab:'Unidad 2.5', num:'2.5', title:'La cumbia', sub:'Music, dance and saying what you can and can’t do.',
+  sections:[
+  { k:'pairs', t:'Vocabulary', groups:[
+    ['Core vocabulary',[['hay','there is / there are'],['va','goes'],['no puede','can’t / is not able to']]],
+    ['High-frequency verbs',[['baila','dances'],['canta','sings'],['galopa','gallops'],['brinca','jumps / hops'],['mira','watches / looks at'],['escucha','listens (to)'],['pasa','passes / goes by']]],
+    ['Core nouns',[['el caballito','little horse (pony)'],['la cumbia','cumbia (music and dance)'],['la música','music'],['la cultura','culture'],['el animal favorito','favorite animal']]],
+    ['Core places and descriptions',[['Latinoamérica','Latin America'],['diverso / diversa','diverse'],['popular','popular'],['famoso / famosa','famous']]],
+    ['Useful phrases',[['No puedes pasar.','You can’t pass. / You can’t come through.'],['Me gusta…','I like…'],['Hay un / una…','There is a…']]]
+  ]},
+  { k:'conj', t:'Verb conjugations', verbs:[
+    V('IR','to go','the yo form is unique',['voy','vas','va','vamos','van'],['I go','you go','he / she goes','we go','they go']),
+    V('PODER','to be able to / can','the nosotros form is unique',['puedo','puedes','puede','podemos','pueden'],['I can','you can','he / she can','we can','they can'])
+  ]},
+  { k:'html', t:'Making a sentence negative with “no”', html:
+    '<ol><li>Put <b>no</b> directly <b>before</b> the verb.<br>'+S('Hay música.')+' → '+S('No hay música.')+' '+E('(There is music → There is no music.)')+'</li>'+
+    '<li>You don’t need to change the verb. Just add <b>no</b>.<br>'+S('Ella canta.')+' → '+S('Ella no canta.')+' '+E('(She sings → She does not sing.)')+'</li>'+
+    '<li>In questions and answers, it is the <b>same</b> rule.<br>'+S('¿Baila Carlos?')+' → '+S('No, Carlos no baila.')+' '+E('(Does Carlos dance? → No, Carlos does not dance.)')+'</li></ol>'+
+    '<p class="tip"><b>Tip:</b> Think of «no» as a stop sign that blocks the verb.</p><p class="formula">Subject + <b>no</b> + verb + rest of the sentence</p>' }
+  ]},
+
+{ tab:'Unidad 3', num:'3', title:'El Canal de Panamá', sub:'Telling time, daily actions, stories and the Panama Canal.',
+  sections:[
+  { k:'ex', t:'Vocabulary sheet', groups:[
+    ['Time & daily actions',[
+      ['son las (ocho)','it’s (eight) o’clock','Son las ocho de la mañana.','It is eight in the morning.'],
+      ['abre la puerta','opens the door','Abre la puerta lentamente.','S/he opens the door slowly.'],
+      ['nunca cierra','never closes','La puerta nunca cierra.','The door never closes.'],
+      ['el reloj','clock / watch','El reloj marca las tres.','The clock says three o’clock.'],
+      ['la campana','bell','Escucho la campana.','I hear the bell.']]],
+    ['Story & communication',[
+      ['la historia','story / history','La historia es divertida.','The story is fun.'],
+      ['el personaje','character','El personaje es simpático.','The character is nice.'],
+      ['la pregunta','question','Responde la pregunta.','S/he answers the question.'],
+      ['la respuesta','answer','Mi respuesta es correcta.','My answer is correct.'],
+      ['abrir / cerrar','to open / to close','Ella abre la ventana. / La puerta cierra.','She opens the window. / The door closes.'],
+      ['mirar','to look at / to watch','Mira la puerta.','S/he looks at the door.'],
+      ['caminar','to walk','Ella camina a la puerta.','She walks to the door.']]],
+    ['Places & geography',[
+      ['el canal','canal','El canal de Panamá conecta dos océanos.','The Panama Canal connects two oceans.'],
+      ['el país','country','Panamá es un país de Centroamérica.','Panama is a country in Central America.'],
+      ['el océano','ocean','Panamá tiene acceso al Atlántico y Pacífico.','Panama has access to the Atlantic and Pacific.']]]
+  ]},
+  { k:'html', t:'Telling time in Spanish', html:
+    '<h4>1. Main time rule</h4><ul><li>Use <b>Son las</b> for all hours other than 1 o’clock.</li><li>Use <b>Es la</b> for 1 o’clock only.</li></ul>'+
+    '<h4>2. First, add the hour!</h4><div class="scroll-x"><table class="mini"><thead><tr><th>Spanish</th><th>English</th><th>Notes</th></tr></thead><tbody>'+
+    '<tr><td lang="es"><b>Son las dos</b></td><td>'+E('It’s two o’clock')+'</td><td>Use «Son las» for 2–12</td></tr>'+
+    '<tr><td lang="es"><b>Son las tres</b></td><td>'+E('It’s three o’clock')+'</td><td></td></tr>'+
+    '<tr><td lang="es"><b>Son las cuatro</b></td><td>'+E('It’s four o’clock')+'</td><td></td></tr>'+
+    '<tr><td lang="es"><b>Es la una</b></td><td>'+E('It’s one o’clock')+'</td><td>Only for 1 o’clock!</td></tr></tbody></table></div>'+
+    '<h4>3. Then, add the minutes!</h4><p class="formula">Son las [hour] y [minutes]</p>'+
+    '<ul><li>'+S('Son las dos y cinco')+' → '+E('2:05')+'</li><li>'+S('Son las tres y diez')+' → '+E('3:10')+'</li>'+
+    '<li>'+S('Es la una y cuarto')+' → '+E('1:15')+' — <b>cuarto</b> = '+E('15 minutes past (a quarter)')+'</li>'+
+    '<li>'+S('Son las cuatro y media')+' → '+E('4:30')+' — <b>media</b> = '+E('30 minutes past (half)')+'</li></ul>' },
+  { k:'html', t:'Adverbs: making a sentence negative or positive', html:
+    '<ul><li>'+S('<b>nunca</b> cierra')+' = '+E('never closes')+' — a negative adverb goes <b>before</b> the verb.</li>'+
+    '<li>'+S('<b>a veces</b>')+' = '+E('sometimes')+'</li><li>'+S('<b>siempre</b>')+' = '+E('always')+'</li></ul>' }
+  ]},
+
+{ tab:'Unidad 4', num:'4', title:'La universidad', sub:'Careers, degrees, school subjects and languages.',
+  sections:[
+  { k:'ex', t:'Core structures', note:'These verbs are in the third person (he / she / it).', groups:[
+    ['',[
+      ['habla','he / she speaks','El profesor habla español.','The professor speaks Spanish.'],
+      ['toma','he / she takes','Justin toma una clase de Biología.','Justin takes a Biology class.'],
+      ['quiere ser','he / she wants to be','Justin quiere ser abogado.','Justin wants to be a lawyer.']]]
+  ]},
+  { k:'pairs', t:'Vocabulario', groups:[
+    ['Las carreras y profesiones',[['el abogado / la abogada','lawyer'],['el científico / la científica','scientist'],['el astronauta / la astronauta','astronaut'],['el mecánico / la mecánica','mechanic'],['el dentista / la dentista','dentist'],['el acróbata / la acróbata','acrobat'],['el profesor / la profesora','professor / teacher'],['el artista / la artista','artist'],['el médico / la médica','doctor'],['el estilista / la estilista','stylist'],['el enfermero / la enfermera','nurse']]],
+    ['Títulos profesionales',[['el diploma de secundaria','high school diploma'],['la licenciatura','bachelor’s degree'],['la maestría','master’s degree'],['el doctorado (PhD)','doctorate (PhD)']]],
+    ['Vocabulario escolar',[['la universidad','university'],['la clase de…','the … class'],['el idioma','language'],['Recibe una «A» / «F»','s/he gets an “A” / “F”'],['la Biología','biology'],['la Tecnología','technology'],['las Matemáticas','math'],['el Arte','art'],['la Historia','history']]],
+    ['Los idiomas',[['español','Spanish'],['inglés','English'],['francés','French'],['chino','Chinese'],['japonés','Japanese'],['ruso','Russian'],['árabe','Arabic']]],
+    ['Interrogativas y palabras transicionales',[['¿Qué?','What?'],['¿Quién?','Who?'],['¿Por qué?','Why?'],['porque','because'],['entonces','then / so'],['pero','but'],['hay','there is / there are'],['ya no','no longer / not anymore']]]
+  ]},
+  { k:'html', t:'La gramática', html:
+    '<h4>1. The “wants to be” formula: querer + ser</h4><p>To say what someone wants to be, combine two verbs. Only the first one changes!</p>'+
+    '<p class="formula">[Person] + <b>quiere</b> (wants) + <b>ser</b> (to be) + [profession]</p>'+
+    '<p>'+S('Él quiere ser acróbata.')+' '+E('(He wants to be an acrobat.)')+'</p>'+
+    '<h4>2. Switching perspectives (I vs. he / she)</h4><p>When you move from the story to talking about yourself, the verb endings change slightly.</p>'+
+    '<div class="scroll-x"><table class="mini"><thead><tr><th>Verb</th><th>Yo (I)</th><th>Él / Ella (he / she)</th></tr></thead><tbody>'+
+    '<tr><td>'+S('hablar')+' '+E('(to speak)')+'</td><td lang="es"><b>hablo</b></td><td lang="es"><b>habla</b></td></tr>'+
+    '<tr><td>'+S('tomar')+' '+E('(to take)')+'</td><td lang="es"><b>tomo</b></td><td lang="es"><b>toma</b></td></tr>'+
+    '<tr><td>'+S('querer')+' '+E('(to want)')+'</td><td lang="es"><b>quiero</b></td><td lang="es"><b>quiere</b></td></tr></tbody></table></div>'+
+    '<h4>3. The multi-use “toma”</h4><p>In Spanish, <b>toma</b> is used for physical objects and for abstract concepts.</p>'+
+    '<ul><li><b>Physical:</b> '+S('Él toma el sándwich.')+' '+E('(He takes the sandwich.)')+'</li><li><b>Academic:</b> '+S('Ella toma una clase.')+' '+E('(She takes a class.)')+'</li></ul>' }
+  ]}
+];
+
+/* ---------- Renderers ---------- */
+function pairsList(items){return '<dl class="pairs">'+items.map(([a,b])=>'<div><dt lang="es">'+a+'</dt><dd>'+E(b)+'</dd></div>').join('')+'</dl>';}
+function renderSection(s){
+  let h='<section class="card"><h3>'+s.t+'</h3>';
+  if(s.k==='pairs'){
+    if(s.items) h+=pairsList(s.items);
+    else h+=s.groups.map(([t,items])=>'<h4>'+t+'</h4>'+pairsList(items)).join('');
+  }else if(s.k==='conj'){
+    h+='<div class="verbs">'+s.verbs.map(v=>
+      '<div class="verb"><h4><span lang="es">'+v.inf+'</span> = '+E('“'+v.en+'”')+'</h4>'+
+      '<p class="vn">'+(v.note?E('*'+v.note):'&nbsp;')+'</p>'+
+      '<table><tbody>'+v.rows.map(r=>'<tr><th scope="row" lang="es">'+r[0]+'</th><td lang="es">'+r[1]+'</td><td>'+E(r[2])+'</td></tr>').join('')+'</tbody></table></div>').join('')+'</div>';
+  }else if(s.k==='qa'){
+    h+='<div class="row3 qa head"><div>Pregunta</div><div>Respuesta</div><div>Singular / plural</div></div>'+
+      s.rows.map(r=>'<div class="row3 qa"><div data-l="Pregunta"><b lang="es">'+r[0]+'</b><span class="sm">'+E(r[1])+'</span></div><div data-l="Respuesta"><span lang="es">'+r[2]+'</span><span class="sm">'+E(r[3])+'</span></div><div data-l="Singular / plural">'+(r[4]?E(r[4]):'')+'</div></div>').join('');
+  }else if(s.k==='ex'){
+    if(s.note) h+='<p>'+s.note+'</p>';
+    h+='<div class="row3 head"><div>Spanish</div><div>English</div><div>Example</div></div>'+
+      s.groups.map(([t,rows])=>(t?'<h4>'+t+'</h4>':'')+rows.map(r=>'<div class="row3"><div data-l="Spanish"><b lang="es">'+r[0]+'</b></div><div data-l="English">'+E(r[1])+'</div><div data-l="Example"><span lang="es">'+r[2]+'</span><span class="sm">'+E(r[3])+'</span></div></div>').join('')).join('');
+  }else if(s.k==='nums'){
+    h+=s.groups.map(([t,items])=>'<h4>'+t+'</h4><div class="nums">'+items.map(n=>'<div class="num"><span class="d">'+E(n[0])+'</span><span class="w" lang="es">'+n[1]+'</span><span class="p">'+n[2]+'</span></div>').join('')+'</div>').join('')+(s.after||'');
+  }else if(s.k==='html'){
+    h+=s.html;
+  }
+  return h+'</section>';
+}
+
+/* ---------- Guide state ---------- */
+const tabsEl=document.getElementById('tabs'), panel=document.getElementById('panel'), practice=document.getElementById('practice');
+let cur=0;
+tabsEl.innerHTML=UNITS.map((u,i)=>'<button type="button" class="tab" role="tab" id="tab-'+i+'" data-i="'+i+'" aria-controls="panel">'+u.tab+'</button>').join('');
+
+function syncPractice(){
+  const on=practice.checked;
+  document.body.classList.toggle('practice',on);
+  panel.querySelectorAll('.en').forEach(e=>{
+    if(on){e.setAttribute('tabindex','0');e.setAttribute('title','Tap to reveal');}
+    else{e.removeAttribute('tabindex');e.removeAttribute('title');e.classList.remove('shown');}
+  });
+}
+function renderUnit(i){
+  cur=i;
+  const u=UNITS[i];
+  tabsEl.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+  panel.setAttribute('aria-labelledby','tab-'+i);
+  panel.innerHTML=
+    '<header class="uhead"><div class="badge" aria-hidden="true">'+u.num+'</div><div><p class="eyebrow">'+u.tab+'</p><h2>'+u.title+'</h2><p>'+u.sub+'</p></div></header>'+
+    u.sections.map(renderSection).join('')+
+    '<div class="pager">'+
+      (i>0?'<button type="button" class="btn" data-i="'+(i-1)+'">← '+UNITS[i-1].tab+'</button>':'')+
+      (i<UNITS.length-1?'<button type="button" class="btn next" data-i="'+(i+1)+'">'+UNITS[i+1].tab+' →</button>':'')+
+    '</div>';
+  syncPractice();
+}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)renderUnit(+b.dataset.i);});
+panel.addEventListener('click',e=>{
+  const b=e.target.closest('.btn[data-i]');
+  if(b){renderUnit(+b.dataset.i);try{tabsEl.scrollIntoView({block:'start'});}catch(err){}return;}
+  const en=e.target.closest('.en');
+  if(en&&practice.checked)en.classList.toggle('shown');
+});
+panel.addEventListener('keydown',e=>{
+  const en=e.target.closest&&e.target.closest('.en');
+  if(en&&practice.checked&&(e.key==='Enter'||e.key===' ')){e.preventDefault();en.classList.toggle('shown');}
+});
+practice.addEventListener('change',syncPractice);
+renderUnit(0);
+
+/* ---------- Views (hash routing) ---------- */
+const VIEWS={'inicio':'home','espanol-uno':'uno','espanol-dos':'dos','guia-de-estudio':'guia'};
+const HASH={home:'inicio',uno:'espanol-uno',dos:'espanol-dos',guia:'guia-de-estudio'};
+const NAMES={uno:'Español Uno',dos:'Español Dos',guia:'Midterm Exam 2026 - Guía de Estudio'};
+function show(v,focus){
+  document.body.dataset.view=v;
+  document.title=(NAMES[v]?NAMES[v]+' · ':'')+'Clase de Español de Mr. Lopez';
+  const active=v==='guia'?'uno':v;
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  try{window.scrollTo(0,0);}catch(e){}
+  if(focus){const h=document.querySelector('#v-'+v+' h1');if(h){try{h.focus({preventScroll:true});}catch(e){}}}
+}
+function go(v){
+  show(v,true);
+  try{if(location.hash.slice(1)!==HASH[v])location.hash=HASH[v];}catch(e){}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]');
+  if(a){e.preventDefault();go(a.dataset.go);}
+});
+window.addEventListener('hashchange',()=>{
+  const v=VIEWS[location.hash.slice(1)]||'home';
+  if(document.body.dataset.view!==v)show(v,false);
+});
+show(VIEWS[location.hash.slice(1)]||'home',false);
+</script>
+</body>
+</html>
