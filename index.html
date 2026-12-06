@@ -133,6 +133,7 @@ body[data-view="home"] #v-home,body[data-view="uno"] #v-uno,body[data-view="dos"
     <h2 id="h-news" class="h2">Novedades</h2>
     <p class="lead">Lo último que se agregó · What was added most recently.</p>
     <ul class="feed">
+      <li><time datetime="2026-12-06">6 dic 2026</time><div><strong>Español Uno, Unidad 2.5:</strong> new telling time notes (es la / son las, minutes, media, cuarto, menos, parts of the day) and the class video. <a href="#guia-de-estudio" data-go="guia">Abrir la guía</a></div></li>
       <li><time datetime="2026-12-06">6 dic 2026</time><div><strong>Español Dos:</strong> Midterm Exam 2026 - Guía de Estudio (Study Guide) for Units 10, 11, 12, 12.5 and 13, plus the two review activities. A saber vs. conocer video is in Unit 12.5. <a href="#guia-de-estudio-dos" data-go="guia2">Abrir la guía</a> · <a href="#actividad-1-dos" data-go="act3">Actividad 1</a> · <a href="#actividad-2-dos" data-go="act4">Actividad 2</a></div></li>
       <li><time datetime="2026-12-04">4 dic 2026</time><div><strong>Español Uno:</strong> two review activities were added, Completa el párrafo and Juego de memoria. <a href="#actividad-1" data-go="act1">Actividad 1</a> · <a href="#actividad-2" data-go="act2">Actividad 2</a></div></li>
       <li><time datetime="2026-12-03">3 dic 2026</time><div><strong>Español Uno:</strong> Midterm Exam 2026 - Guía de Estudio (Study Guide) is up, with the target structures for Units 1, 2, 2.5, 3 and 4. <a href="#guia-de-estudio" data-go="guia">Abrir la guía</a></div></li>
@@ -618,7 +619,7 @@ const UNITS=[
   { k:'html', t:'Notes for students', html:'<ul><li>«La ropa» = clothing.</li><li>'+S('el / la / los / las')+' show gender and singular / plural.</li><li>If it ends in <b>-s</b>, it is usually plural ('+S('los zapatos, las sandalias')+').</li></ul>' }
   ]},
 
-{ tab:'Unidad 2.5', num:'2.5', title:'La cumbia', sub:'Music, dance and saying what you can and can’t do.',
+{ tab:'Unidad 2.5', num:'2.5', title:'La cumbia', sub:'Music, dance, what you can and can’t do, and telling time.',
   sections:[
   { k:'pairs', t:'Vocabulary', groups:[
     ['Core vocabulary',[['hay','there is / there are'],['va','goes'],['no puede','can’t / is not able to']]],
@@ -635,7 +636,43 @@ const UNITS=[
     '<ol><li>Put <b>no</b> directly <b>before</b> the verb.<br>'+S('Hay música.')+' → '+S('No hay música.')+' '+E('(There is music → There is no music.)')+'</li>'+
     '<li>You don’t need to change the verb. Just add <b>no</b>.<br>'+S('Ella canta.')+' → '+S('Ella no canta.')+' '+E('(She sings → She does not sing.)')+'</li>'+
     '<li>In questions and answers, it is the <b>same</b> rule.<br>'+S('¿Baila Carlos?')+' → '+S('No, Carlos no baila.')+' '+E('(Does Carlos dance? → No, Carlos does not dance.)')+'</li></ol>'+
-    '<p class="tip"><b>Tip:</b> Think of «no» as a stop sign that blocks the verb.</p><p class="formula">Subject + <b>no</b> + verb + rest of the sentence</p>' }
+    '<p class="tip"><b>Tip:</b> Think of «no» as a stop sign that blocks the verb.</p><p class="formula">Subject + <b>no</b> + verb + rest of the sentence</p>' },
+  { k:'video', t:'Video: telling time', intro:'Watch the video we saw in class, then use the notes below.', videos:[{id:'u8H4SXUmm_U',title:'La hora · Telling time in Spanish'}] },
+  { k:'html', t:'Telling time: es la / son las', html:
+    '<h4>1. Es la… or Son las…?</h4><ul><li>Use <b>Es la</b> for 1 o’clock only: '+S('Es la una.')+' '+E('(It’s 1:00.)')+'</li>'+
+    '<li>Use <b>Son las</b> for every other hour: '+S('Son las dos. Son las tres. Son las doce.')+' '+E('(It’s 2:00. It’s 3:00. It’s 12:00.)')+'</li></ul>'+
+    '<h4>2. Adding minutes with “y”</h4><p>Say the hour first, then <b>y</b> (“and”) and the minutes.</p>'+
+    '<p class="formula">Son las [hour] <b>y</b> [minutes]</p>'+
+    '<ul><li>'+S('Son las tres y diez.')+' '+E('(It’s 3:10.)')+'</li><li>'+S('Es la una y veinte.')+' '+E('(It’s 1:20.)')+'</li></ul>'+
+    '<h4>3. Quarter and half hours</h4>'+
+    '<div class="scroll-x"><table class="mini"><thead><tr><th>Spanish</th><th>Also said</th><th>English</th><th>Example</th></tr></thead><tbody>'+
+    '<tr><td lang="es"><b>y media</b></td><td lang="es">y treinta</td><td>'+E('half past (:30)')+'</td><td lang="es">Son las tres y media. <span class="en">(3:30)</span></td></tr>'+
+    '<tr><td lang="es"><b>y cuarto</b></td><td lang="es">y quince</td><td>'+E('quarter past (:15)')+'</td><td lang="es">Son las tres y cuarto. <span class="en">(3:15)</span></td></tr>'+
+    '<tr><td lang="es"><b>menos cuarto</b></td><td lang="es">menos quince</td><td>'+E('quarter to (:45)')+'</td><td lang="es">Son las cinco menos cuarto. <span class="en">(4:45)</span></td></tr></tbody></table></div>'+
+    '<h4>4. Using “menos” (minus)</h4><p><b>menos</b> takes minutes <b>away</b> from the next hour, so it tells you how many minutes are <b>before</b> that hour.</p>'+
+    '<ul><li>'+S('Son las cinco menos diez.')+' '+E('(It’s ten to five: 4:50.)')+'</li><li>'+S('Es la una menos cuarto.')+' '+E('(It’s a quarter to one: 12:45.)')+'</li></ul>'+
+    '<p class="tip"><b>Tip:</b> «y» = minutes <b>after</b> the hour. «menos» = minutes <b>before</b> the next hour.</p>' },
+  { k:'pairs', t:'Frases para decir la hora', items:[
+    ['Es la una','It’s 1:00'],['Son las dos','It’s 2:00'],['Son las tres y diez','It’s 3:10'],['Son las tres y media','It’s 3:30'],['Son las tres y treinta','It’s 3:30 (also)'],
+    ['Son las tres y cuarto','It’s 3:15'],['Son las tres y quince','It’s 3:15 (also)'],['Son las cinco menos cuarto','It’s 4:45'],['Son las cinco menos diez','It’s 4:50'],['Es la una menos cuarto','It’s 12:45'],['¿Qué hora es?','What time is it?']
+  ]},
+  { k:'html', t:'At what time? Use “a la” or “a las”', html:
+    '<p>To say <b>at what time</b> something happens, use <b>a la</b> (for 1:00) or <b>a las</b> (for every other hour) before the time.</p>'+
+    '<p class="formula">Verb + <b>a la / a las</b> + time</p>' },
+  { k:'ex', t:'Actions and the time they happen', groups:[
+    ['',[
+      ['lee a las tres y media','he / she reads at 3:30','Él lee a las tres y media.','He reads at 3:30.'],
+      ['estudia a las tres y media','he / she studies at 3:30','Juanita estudia a las tres y media de la mañana.','Juanita studies at 3:30 in the morning.']]]
+  ]},
+  { k:'pairs', t:'Partes del día (parts of the day)', items:[
+    ['de la mañana','in the morning (a.m.)'],['de la tarde','in the afternoon (p.m.)'],['de la noche','at night (p.m.)'],['de la madrugada','in the early morning (after midnight)'],['el mediodía','noon'],['la medianoche','midnight']
+  ]},
+  { k:'html', t:'Using the parts of the day', html:
+    '<ul><li>Put the part of the day <b>after</b> the time: '+S('Son las ocho de la mañana.')+' '+E('(It’s 8:00 in the morning.)')+'</li>'+
+    '<li>'+S('Son las tres de la tarde.')+' '+E('(It’s 3:00 in the afternoon.)')+'</li>'+
+    '<li>'+S('Son las diez de la noche.')+' '+E('(It’s 10:00 at night.)')+'</li>'+
+    '<li>'+S('Son las cuatro de la madrugada.')+' '+E('(It’s 4:00 in the early morning.)')+'</li>'+
+    '<li>For 12:00 you can say '+S('Es mediodía')+' '+E('(It’s noon)')+' or '+S('Es medianoche')+' '+E('(It’s midnight)')+'.</li></ul>' }
   ]},
 
 { tab:'Unidad 3', num:'3', title:'El Canal de Panamá', sub:'Telling time, daily actions, stories and the Panama Canal.',
